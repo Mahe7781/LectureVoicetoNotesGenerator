@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta title="Login">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <div class="split-screen">
+        <div class="split-left">
+            <div style="font-size: 4rem; margin-bottom: 2rem;">🎙️ ➡ 📄</div>
+            <h1>Welcome Back.</h1>
+            <p style="font-size: 1.25rem; color: #cbd5e1; text-align: center; max-width: 400px;">Your personal study
+                assistant awaits.</p>
+        </div>
+        <div class="split-right">
+            <div class="auth-box">
+                <h2 style="margin-bottom: 2rem; color: var(--text-main);">Login to your account</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="input-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox"> <span style="font-size: 0.9rem;">Remember Me</span>
+                        </label>
+                        <a href="#" style="font-size: 0.9rem;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Secure Login</button>
+
+                    <p style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+                        Don't have an account? <a href="register.html">Register</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = 'Logging in...';
+            submitBtn.disabled = true;
+
+            try {
+                // The backend schema at auth.py expects 'username' and 'password' in the body
+                // but our logic treats the 'username' field as either username or email.
+                const response = await fetch('http://127.0.0.1:8000/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: email, password: password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('token', data.access_token);
+                    window.location.href = 'dashboard.html';
+                } else {
+                    const errorText = await response.text();
+                    let errorMsg = errorText;
+                    try {
+                        const error = JSON.parse(errorText);
+                        errorMsg = error.detail || JSON.stringify(error);
+                    } catch (e) { }
+                    alert('Login failed: ' + errorMsg);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection Error: ' + err.message);
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

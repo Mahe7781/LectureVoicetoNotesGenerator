@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <meta title="Lecture View">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-item {
+            padding: 1rem 0;
+            color: var(--text-muted);
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab-item.active {
+            color: var(--primary-color);
+        }
+
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .flashcard-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .flashcard {
+            width: 300px;
+            height: 200px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-5px);
+        }
+
+        .flashcard.flipped .front {
+            display: none;
+        }
+
+        .flashcard.flipped .back {
+            display: block;
+        }
+
+        .flashcard .front {
+            display: block;
+        }
+
+        .flashcard .back {
+            display: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .check-circle {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .quiz-question {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: #f0f9ff;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: #e0f2fe;
+        }
+
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3 style="display: flex; align-items: center; gap: 0.5rem;">📚 LectureNotes</h3>
+            <div style="margin-top: 2rem;">
+                <small
+                    style="text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-size: 0.75rem; font-weight: 700;">Lecture
+                    History</small>
+                <div id="history-container"
+                    style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <!-- History will be loaded here -->
+                </div>
+            </div>
+            <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid #334155;">
+                <a href="dashboard.html" class="sidebar-link">← Back to Dashboard</a>
+                <a href="#" onclick="logout()" class="sidebar-link">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 id="lecture-title">Loading...</h2>
+                <div onclick="showProfile()"
+                    style="cursor: pointer; width: 40px; height: 40px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center;"
+                    title="View Profile">
+                    👤
+                </div>
+            </header>
+
+            <!-- Tabs Removed -->
+            <div style="margin-bottom: 2rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem;">
+                <h3 style="color: var(--primary-color);">Summary & Notes</h3>
+            </div>
+
+            <!-- Tab Content Areas -->
+            <div id="summary-tab" class="tab-content active">
+                <!-- Summary Card -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Lecture Summary</h3>
+                    <p id="summary-text" style="color: var(--text-main); line-height: 1.8;">
+                        Loading summary...
+                    </p>
+                </div>
+
+                <!-- Key Points -->
+                <div class="card" style="margin-top: 2rem;" id="key-points-container">
+                    <h3 style="margin-bottom: 1rem;">Key Points</h3>
+                    <div id="key-points-list">
+                        Loading key points...
+                    </div>
+                </div>
+
+                <!-- Transcript -->
+                <div class="card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Full Transcript</h3>
+                    <p id="transcript-text"
+                        style="color: var(--text-main); line-height: 1.8; max-height: 400px; overflow-y: auto;">
+                        Loading transcript...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Flashcards and Quiz Tabs Removed -->
+        </main>
+    </div>
+
+    <script src="../assets/js/api.js?v=2"></script>
+    <script>
+        let currentLecture = null;
+        let quizAnswers = {}; // Keep this for quiz functionality
+
+        // Wait for page to fully load before fetching data
+        document.addEventListener('DOMContentLoaded', function () {
+            // Check authentication
+            if (!TokenManager.isLoggedIn()) {
+                window.location.href = 'login.html'; // Changed from /pages/login.html to match original
+                return;
+            }
+
+            // Load lecture data
+            loadLectureData();
+            loadHistory();
+        });
+
+        async function loadLectureData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const lectureId = urlParams.get('id');
+
+            if (!lectureId) {
+                alert('No lecture ID specified'); // Changed from showError to match original
+                window.location.href = 'dashboard.html'; // Changed from return to match original behavior
+                return;
+            }
+
+            try {
+                LoadingUI.show('Loading lecture...');
+                currentLecture = await API.lecture.getById(lectureId);
+
+                if (!currentLecture) {
+                    throw new Error('Lecture not found');
+                }
+
+                // Populate the page with lecture data
+                displayLectureContent(currentLecture);
+                LoadingUI.hide();
+            } catch (error) {
+                LoadingUI.hide();
+                console.error('Failed to load lecture:', error); // Changed from showError to match original
+                alert('Failed to load lecture. Redirecting to dashboard.'); // Added to match original behavior
+                window.location.href = 'dashboard.html'; // Added to match original behavior
+            }
+        }
+
+        function displayLectureContent(lecture) {
+            // Update title
+            document.getElementById('lecture-title').textContent = lecture.title || 'Untitled Lecture'; // Changed ID to match original
+
+            // Summary & Transcript
+            document.getElementById('summary-text').textContent = lecture.summary || 'No summary available.'; // Changed ID to match original
+            document.getElementById('transcript-text').textContent = lecture.transcript || 'No transcript available.'; // Changed ID to match original
+
+            // Key Points
+            const keyPointsContainer = document.getElementById('key-points-container'); // Changed ID to match original
+            const keyPointsList = document.getElementById('key-points-list'); // Changed ID to match original
+            keyPointsList.innerHTML = '';
+            if (lecture.key_points && lecture.key_points.length > 0) {
+                keyPointsContainer.style.display = 'block'; // Ensure container is visible if points exist
+                keyPointsList.innerHTML = lecture.key_points.map(point => `
+                    <div class="checklist-item">
+                        <div class="check-circle">✓</div>
+                        <p>${point}</p>
+                    </div>
+                `).join('');
+            } else {
+                keyPointsContainer.style.display = 'none'; // Hide container if no points
+            }
+
+            // Flashcards and Quiz Logic Removed
+        }
+
+        async function loadHistory() {
+            try {
+                const lectures = await API.lecture.getHistory();
+                const historyContainer = document.getElementById('history-container');
+                historyContainer.innerHTML = '';
+
+                if (lectures && lectures.length > 0) {
+                    const lectureId = new URLSearchParams(window.location.search).get('id');
+                    historyContainer.innerHTML = lectures.map(lecture => `
+                        <div class="history-item ${lecture.id == lectureId ? 'active' : ''}" style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-radius: 6px; cursor: pointer; transition: background 0.2s;">
+                            <a href="lecture_view.html?id=${lecture.id}" style="text-decoration: none; color: inherit; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.9rem;">
+                                ${lecture.title}
+                            </a>
+                            <div class="history-actions" style="display: flex; gap: 0.25rem;">
+                                <button onclick="renameLecture(${lecture.id}, '${lecture.title.replace(/'/g, "\\'")}')" style="background: none; border: none; cursor: pointer; font-size: 0.8rem; padding: 2px;" title="Rename">✏️</button>
+                                <button onclick="deleteLecture(${lecture.id})" style="background: none; border: none; cursor: pointer; font-size: 0.8rem; padding: 2px;" title="Delete">🗑️</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    // Add styles for hover effect on history items
+                    // Ideally should be in CSS file, but for quick update doing it here through style attributes
+                } else {
+                    historyContainer.innerHTML = '<div style="padding: 1rem; text-align: center; color: #64748b; font-size: 0.9rem;">No lectures yet</div>';
+                }
+            } catch (error) {
+                console.error('Failed to load history:', error);
+            }
+        }
+
+        async function renameLecture(id, currentTitle) {
+            const newTitle = prompt("Enter new title:", currentTitle);
+            if (newTitle && newTitle.trim() !== "") {
+                try {
+                    await API.lecture.renameLecture(id, newTitle.trim());
+                    loadHistory(); // Reload history to show new title
+                    if (id == new URLSearchParams(window.location.search).get('id')) {
+                        document.getElementById('lecture-title').textContent = newTitle.trim();
+                    }
+                } catch (e) {
+                    alert("Failed to rename: " + e.message);
+                }
+            }
+        }
+
+        async function deleteLecture(id) {
+            if (confirm("Are you sure you want to delete this lecture? This cannot be undone.")) {
+                try {
+                    await API.lecture.deleteLecture(id);
+                    // If deleting current lecture, go to dashboard
+                    if (id == new URLSearchParams(window.location.search).get('id')) {
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        loadHistory(); // Reload history
+                    }
+                } catch (e) {
+                    alert("Failed to delete: " + e.message);
+                }
+            }
+        }
+
+        // Removed redundant Flashcards/Quiz helper functions
+
+        async function showProfile() {
+            try {
+                const user = await API.auth.getProfile();
+                const modalHtml = `
+                    <div id="profile-modal" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;" onclick="closeProfile(event)">
+                        <div class="card" style="width: 100%; max-width: 400px; position: relative; animation: slideIn 0.3s ease-out;">
+                            <button onclick="document.getElementById('profile-modal').remove()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
+                            
+                            <div style="text-align: center; margin-bottom: 2rem;">
+                                <div style="width: 80px; height: 80px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem;">
+                                    👤
+                                </div>
+                                <h2 style="margin-bottom: 0.5rem;">${user.username}</h2>
+                                <p style="color: var(--text-muted);">${user.email}</p>
+                            </div>
+
+                            <div style="border-top: 1px solid #e2e8f0; padding-top: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-muted);">
+                                    <span>Account ID</span>
+                                    <span style="font-family: monospace;">#${user.id}</span>
+                                </div>
+                                <button onclick="logout()" class="btn" style="width: 100%; background: #fee2e2; color: #ef4444; border: 1px solid #fecaca; margin-top: 1rem;">
+                                    Sign Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+            } catch (error) {
+                console.error('Failed to load profile:', error);
+                alert('Failed to load profile info');
+            }
+        }
+
+        function closeProfile(event) {
+            if (event.target.id === 'profile-modal') {
+                event.target.remove();
+            }
+        }
+
+        function logout() {
+            TokenManager.remove();
+            window.location.href = '../index.html';
+        }
+
+        // Load lecture on page load
+        loadLectureData();
+    </script>
+</body>
+
+</html>

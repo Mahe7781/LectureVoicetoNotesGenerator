@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <title>Master Your Lectures | Voice-to-Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .hero {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .features {
+            padding: 4rem 1rem;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero">
+        <h1>Master Your Lectures with AI.</h1>
+        <p>Automated Notes, Summaries, and Quizzes from Audio. Transform your learning experience instantly.</p>
+        <a href="pages/register.html" class="btn btn-primary" style="font-size: 1.2rem;">Get Started Free</a>
+        <br><br>
+        <small style="color: #94a3b8;">Already have an account? <a href="pages/login.html"
+                style="color: white; text-decoration: underline;">Login</a></small>
+    </div>
+
+    <section class="features">
+        <div class="feature-card">
+            <span class="feature-icon">🎧</span>
+            <h3>Speech-to-Text</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Precise transcription of your lecture audio into
+                readable text formatting.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">🧠</span>
+            <h3>AI Summarization</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Get concise summaries and key takeaways extracted
+                automatically.</p>
+        </div>
+        <div class="feature-card">
+            <span class="feature-icon">📝</span>
+            <h3>Quiz Generator</h3>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Test your knowledge with auto-generated quizzes and
+                flashcards.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
